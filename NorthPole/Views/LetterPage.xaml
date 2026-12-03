@@ -1,0 +1,112 @@
+<Page x:Class="NorthPole.Views.LetterPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:input="using:Uno.UI.Xaml.Controls">
+
+  <Page.Resources>
+    <!-- One error of a field: the DataContext is a ValidationResult -->
+    <DataTemplate x:Key="FieldError">
+      <TextBlock Foreground="{ThemeResource ErrorBrush}"
+                 Text="{Binding ErrorMessage}"
+                 TextWrapping="Wrap" />
+    </DataTemplate>
+  </Page.Resources>
+
+  <Grid Padding="24,16,24,24"
+        ColumnSpacing="20">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="340" />
+    </Grid.ColumnDefinitions>
+
+    <Border Style="{StaticResource Card}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="560"
+                    HorizontalAlignment="Left"
+                    Spacing="6">
+          <TextBlock Style="{StaticResource CardTitle}"
+                     Text="✉ Dear Santa..." />
+          <TextBlock Style="{StaticResource CardCaption}"
+                     Text="The fields bind to the draft's properties. The errors come from a FluentValidation validator, through MVUX, and land on each bound input: the page has no validation code." />
+
+          <TextBlock Style="{StaticResource PanelLabel}"
+                     Text="Your name" />
+          <TextBox x:Name="NameBox"
+                   input:Validation.Mode="Auto"
+                   Text="{Binding Draft.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+          <ItemsControl x:Name="NameErrors"
+                        ItemTemplate="{StaticResource FieldError}"
+                        ItemsSource="{Binding (input:Validation.Errors), ElementName=NameBox}" />
+
+          <TextBlock Style="{StaticResource PanelLabel}"
+                     Text="Your age" />
+          <TextBox x:Name="AgeBox"
+                   input:Validation.Mode="Auto"
+                   Text="{Binding Draft.Age, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+          <ItemsControl x:Name="AgeErrors"
+                        ItemTemplate="{StaticResource FieldError}"
+                        ItemsSource="{Binding (input:Validation.Errors), ElementName=AgeBox}" />
+
+          <TextBlock Style="{StaticResource PanelLabel}"
+                     Text="Your wish" />
+          <TextBox x:Name="WishBox"
+                   input:Validation.Mode="Auto"
+                   Text="{Binding Draft.Wish, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+          <ItemsControl x:Name="WishErrors"
+                        ItemTemplate="{StaticResource FieldError}"
+                        ItemsSource="{Binding (input:Validation.Errors), ElementName=WishBox}" />
+
+          <!-- Bound to the command alone: a press on an invalid letter shows why nothing was sent -->
+          <Button x:Name="SendButton"
+                  Margin="0,12,0,0"
+                  Command="{Binding Send}"
+                  Content="Send to the North Pole"
+                  Style="{StaticResource FilledButtonStyle}" />
+          <TextBlock x:Name="Summary"
+                     Foreground="{ThemeResource ErrorBrush}"
+                     Text="Fix the fields in red, then send again."
+                     Visibility="{Binding Draft.HasErrors}" />
+          <TextBlock x:Name="Receipt"
+                     Style="{StaticResource TitleMedium}"
+                     Foreground="{ThemeResource SecondaryBrush}"
+                     Text="{Binding Receipt}"
+                     TextWrapping="Wrap" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+
+    <Border Grid.Column="1"
+            Style="{StaticResource Card}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="4">
+          <TextBlock Style="{StaticResource CardTitle}"
+                     Text="MVUX validation" />
+          <StackPanel Orientation="Horizontal"
+                      Spacing="8">
+            <ToggleSwitch x:Name="LiveSwitch"
+                          MinWidth="0"
+                          Toggled="OnLiveToggled" />
+            <TextBlock VerticalAlignment="Center"
+                       Text="Validate while typing" />
+          </StackPanel>
+          <TextBlock Style="{StaticResource CardCaption}"
+                     Text="Off: errors show when Send is pressed (.Validation on the command). On: the draft is validated on each change (.Validate on the state), so a new letter opens with its required fields in error. The switch starts a new letter." />
+          <TextBlock Style="{StaticResource PanelLabel}"
+                     Text="Model" />
+          <TextBlock Style="{StaticResource Code}"
+                     Text="Draft =&gt; State.Value(this, () =&gt; new Letter())&#x0a;  .Validate(Validator);&#x0a;&#x0a;Send =&gt; Command.Create(b =&gt; b&#x0a;  .Given(Draft)&#x0a;  .Validation(Validator)&#x0a;  .Then(SendLetter));"
+                     TextWrapping="Wrap" />
+          <TextBlock Style="{StaticResource PanelLabel}"
+                     Text="Page" />
+          <TextBlock Style="{StaticResource Code}"
+                     Text="&lt;TextBox input:Validation.Mode=&quot;Auto&quot;&#x0a;  Text=&quot;{Binding Draft.Name, Mode=TwoWay}&quot; /&gt;"
+                     TextWrapping="Wrap" />
+          <TextBlock Style="{StaticResource PanelLabel}"
+                     Text="Try" />
+          <TextBlock Style="{StaticResource CardCaption}"
+                     Text="1. Press Send on the empty letter.&#x0a;2. Age 40: a rule of the validator.&#x0a;3. Wish for a pony and send: the letter is valid, and the server refuses it (SetValidationAsync puts its answer on the field)." />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</Page>

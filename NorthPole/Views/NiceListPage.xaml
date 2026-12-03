@@ -1,0 +1,191 @@
+<Page x:Class="NorthPole.Views.NiceListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mvux="using:Uno.Extensions.Reactive.UI"
+      xmlns:utu="using:Uno.Toolkit.UI">
+
+  <Page.Resources>
+    <DataTemplate x:Key="WishRowTemplate">
+      <Grid Margin="0,6"
+            ColumnSpacing="12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Width="44"
+                Height="44"
+                utu:Skeleton.Shape="Circle"
+                Background="{ThemeResource PrimaryContainerBrush}"
+                CornerRadius="22">
+          <TextBlock HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     FontSize="20"
+                     Text="{Binding Emoji}" />
+        </Border>
+        <StackPanel Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Spacing="2">
+          <TextBlock Style="{StaticResource TitleSmall}"
+                     Text="{Binding Gift}" />
+          <TextBlock Style="{StaticResource BodySmall}"
+                     Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                     Text="{Binding Child}" />
+        </StackPanel>
+      </Grid>
+    </DataTemplate>
+
+    <!-- The one template both FeedViews share. The skeleton is derived from it: nothing else to write. -->
+    <DataTemplate x:Key="WishesTemplate">
+      <Grid RowSpacing="8">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock utu:Skeleton.Ignore="True"
+                   Style="{StaticResource LabelLarge}"
+                   Foreground="{ThemeResource SecondaryBrush}"
+                   Text="LETTERS TO SANTA" />
+        <ListView Grid.Row="1"
+                  ItemTemplate="{StaticResource WishRowTemplate}"
+                  ItemsSource="{Binding Data}"
+                  SelectionMode="None" />
+        <!-- In the value template the DataContext is the FeedViewState, which exposes the FeedView's Refresh -->
+        <Button Grid.Row="2"
+                Command="{Binding Refresh}"
+                Content="Refresh this FeedView"
+                Style="{StaticResource OutlinedButtonStyle}" />
+      </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="NoWishesTemplate">
+      <StackPanel VerticalAlignment="Center"
+                  Spacing="8">
+        <TextBlock HorizontalAlignment="Center"
+                   FontSize="40"
+                   Text="📭" />
+        <TextBlock HorizontalAlignment="Center"
+                   Style="{StaticResource TitleMedium}"
+                   Text="No letters yet" />
+        <TextBlock HorizontalAlignment="Center"
+                   Style="{StaticResource CardCaption}"
+                   Text="NoneTemplate: the load succeeded and returned nothing." />
+      </StackPanel>
+    </DataTemplate>
+
+    <!-- The DataContext here is the exception, so Refresh comes from the FeedView itself -->
+    <DataTemplate x:Key="BlizzardTemplate">
+      <!-- SkeletonFeedViewStyle shows this as a banner over the last data, and fades it out after 10 s -->
+      <Border Padding="20"
+              VerticalAlignment="Center"
+              Background="{ThemeResource ErrorContainerBrush}"
+              CornerRadius="12">
+        <StackPanel Spacing="8">
+          <TextBlock Style="{StaticResource TitleMedium}"
+                     Foreground="{ThemeResource OnErrorContainerBrush}"
+                     Text="🌨 The letters did not arrive"
+                     TextWrapping="Wrap" />
+          <TextBlock Foreground="{ThemeResource OnErrorContainerBrush}"
+                     Text="{Binding Message}"
+                     TextWrapping="Wrap" />
+          <Button Command="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=Refresh}"
+                  Content="Retry"
+                  Style="{StaticResource FilledButtonStyle}" />
+        </StackPanel>
+      </Border>
+    </DataTemplate>
+  </Page.Resources>
+
+  <Grid Padding="24,16,24,24"
+        ColumnSpacing="20">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="340" />
+    </Grid.ColumnDefinitions>
+
+    <Border Style="{StaticResource Card}">
+      <Grid RowSpacing="12">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Style="{StaticResource CardTitle}"
+                   Text="Default FeedView style" />
+        <TextBlock Grid.Row="1"
+                   Style="{StaticResource Code}"
+                   Text="&lt;mvux:FeedView Source={Binding Wishes} /&gt;" />
+        <mvux:FeedView x:Name="DefaultFeed"
+                       Grid.Row="2"
+                       ErrorTemplate="{StaticResource BlizzardTemplate}"
+                       NoneTemplate="{StaticResource NoWishesTemplate}"
+                       Source="{Binding Wishes}"
+                       ValueTemplate="{StaticResource WishesTemplate}" />
+      </Grid>
+    </Border>
+
+    <Border Grid.Column="1"
+            Style="{StaticResource Card}">
+      <Grid RowSpacing="12">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Style="{StaticResource CardTitle}"
+                   Text="SkeletonFeedViewStyle" />
+        <TextBlock Grid.Row="1"
+                   Style="{StaticResource Code}"
+                   Text="&lt;mvux:FeedView Source={Binding Wishes} Style={StaticResource SkeletonFeedViewStyle} /&gt;" />
+        <mvux:FeedView x:Name="SkeletonFeed"
+                       Grid.Row="2"
+                       utu:Skeleton.PlaceholderCount="4"
+                       ErrorTemplate="{StaticResource BlizzardTemplate}"
+                       NoneTemplate="{StaticResource NoWishesTemplate}"
+                       Source="{Binding Wishes}"
+                       Style="{StaticResource SkeletonFeedViewStyle}"
+                       ValueTemplate="{StaticResource WishesTemplate}" />
+      </Grid>
+    </Border>
+
+    <Border Grid.Column="2"
+            Style="{StaticResource Card}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="4">
+        <TextBlock Style="{StaticResource CardTitle}"
+                   Text="Santa's server" />
+        <TextBlock Style="{StaticResource CardCaption}"
+                   Text="One IListFeed, two FeedViews, one ValueTemplate. Pick what the next load does." />
+        <TextBlock Style="{StaticResource PanelLabel}"
+                   Text="The next load returns" />
+        <RadioButtons x:Name="OutcomeRadios"
+                      SelectedIndex="{Binding Outcome, Mode=TwoWay}">
+          <x:String>Letters (ValueTemplate)</x:String>
+          <x:String>Nothing (NoneTemplate)</x:String>
+          <x:String>A blizzard (ErrorTemplate)</x:String>
+        </RadioButtons>
+        <TextBlock Style="{StaticResource PanelLabel}"
+                   Text="Load time (seconds)" />
+        <Slider Maximum="6"
+                Minimum="0.5"
+                StepFrequency="0.5"
+                Value="{Binding DelaySeconds, Mode=TwoWay}" />
+        <Button HorizontalAlignment="Stretch"
+                Command="{Binding Reload}"
+                Content="Refresh both"
+                Style="{StaticResource FilledButtonStyle}" />
+        <TextBlock Style="{StaticResource CardCaption}"
+                   Text="Refresh: the skeleton covers the rows already shown, same count, same text lengths." />
+        <Button HorizontalAlignment="Stretch"
+                x:Name="StartOverButton"
+                Click="OnStartOver"
+                Content="Start over (first load again)"
+                Style="{StaticResource OutlinedButtonStyle}" />
+        <TextBlock Style="{StaticResource CardCaption}"
+                   Text="First load: there is no data to mirror, so the skeleton is built from the ValueTemplate, with Skeleton.PlaceholderCount (4 here) placeholder rows from the list's ItemTemplate." />
+      </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</Page>

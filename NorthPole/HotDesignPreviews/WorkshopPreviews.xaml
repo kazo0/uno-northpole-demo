@@ -1,0 +1,24 @@
+<!-- The Workshop page in each state of its feed, with no API: Hot Design lists them under Previews. -->
+<hd:PreviewGroup x:Class="NorthPole.Views.WorkshopPreviews"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:views="using:NorthPole.Views"
+                 xmlns:hd="using:Uno.UI.HotDesign">
+
+  <hd:Preview PreviewName="Loaded">
+    <views:WorkshopPage DataContext="{x:Bind views:WorkshopPreviewData.Loaded}" />
+  </hd:Preview>
+
+  <hd:Preview PreviewName="Loading">
+    <views:WorkshopPage DataContext="{x:Bind views:WorkshopPreviewData.Loading}" />
+  </hd:Preview>
+
+  <hd:Preview PreviewName="Empty">
+    <views:WorkshopPage DataContext="{x:Bind views:WorkshopPreviewData.Empty}" />
+  </hd:Preview>
+
+  <hd:Preview PreviewName="Error">
+    <views:WorkshopPage DataContext="{x:Bind views:WorkshopPreviewData.Error}" />
+  </hd:Preview>
+
+</hd:PreviewGroup>

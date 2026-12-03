@@ -1,0 +1,4 @@
+# The project-referenced uno.extensions libraries only need their net10.0 build, which every head of the app (desktop, wasm, android, ios) consumes.
+-p:Build_Android=false
+-p:Build_iOS=false
+-p:Build_Windows=false

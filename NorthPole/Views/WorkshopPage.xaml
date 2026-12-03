@@ -1,0 +1,150 @@
+<Page x:Class="NorthPole.Views.WorkshopPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mvux="using:Uno.Extensions.Reactive.UI"
+      xmlns:utu="using:Uno.Toolkit.UI">
+
+  <Page.Resources>
+    <DataTemplate x:Key="OrderRowTemplate">
+      <Grid Margin="0,6"
+            ColumnSpacing="12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="160" />
+        </Grid.ColumnDefinitions>
+        <Border Width="44"
+                Height="44"
+                utu:Skeleton.Shape="Circle"
+                Background="{ThemeResource PrimaryContainerBrush}"
+                CornerRadius="22">
+          <TextBlock HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     FontSize="20"
+                     Text="{Binding Emoji}" />
+        </Border>
+        <StackPanel Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Spacing="2">
+          <TextBlock Style="{StaticResource TitleSmall}"
+                     Text="{Binding Toy}" />
+          <TextBlock Style="{StaticResource BodySmall}"
+                     Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                     Text="{Binding Elf}" />
+        </StackPanel>
+        <ProgressBar Grid.Column="2"
+                     VerticalAlignment="Center"
+                     Maximum="100"
+                     Value="{Binding Percent}" />
+      </Grid>
+    </DataTemplate>
+  </Page.Resources>
+
+  <Grid Padding="24,16,24,24"
+        ColumnSpacing="20">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="340" />
+    </Grid.ColumnDefinitions>
+
+    <Border Style="{StaticResource Card}">
+      <Grid RowSpacing="12">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Style="{StaticResource CardTitle}"
+                   Text="Toy orders, from the North Pole API" />
+        <!-- A feed derived from Orders in the model: with a mock it is computed over the mocked orders.
+             MVUX exposes a string feed as a plain bindable property. -->
+        <TextBlock x:Name="SummaryText"
+                   Grid.Row="1"
+                   Style="{StaticResource TitleMedium}"
+                   Text="{Binding Summary}" />
+        <mvux:FeedView x:Name="OrdersFeed"
+                       Grid.Row="2"
+                       utu:Skeleton.PlaceholderCount="5"
+                       Source="{Binding Orders}"
+                       Style="{StaticResource SkeletonFeedViewStyle}">
+          <DataTemplate>
+            <ListView ItemTemplate="{StaticResource OrderRowTemplate}"
+                      ItemsSource="{Binding Data}"
+                      SelectionMode="None" />
+          </DataTemplate>
+          <mvux:FeedView.NoneTemplate>
+            <DataTemplate>
+              <TextBlock HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         Style="{StaticResource TitleMedium}"
+                         Text="🎄 No orders: the workshop is idle" />
+            </DataTemplate>
+          </mvux:FeedView.NoneTemplate>
+          <mvux:FeedView.ErrorTemplate>
+            <DataTemplate>
+              <Border Padding="20"
+                      VerticalAlignment="Center"
+                      Background="{ThemeResource ErrorContainerBrush}"
+                      CornerRadius="12">
+                <StackPanel Spacing="8">
+                  <TextBlock Style="{StaticResource TitleMedium}"
+                             Foreground="{ThemeResource OnErrorContainerBrush}"
+                             Text="🌨 The workshop does not answer" />
+                  <TextBlock Foreground="{ThemeResource OnErrorContainerBrush}"
+                             Text="{Binding Message}"
+                             TextWrapping="Wrap" />
+                  <TextBlock Foreground="{ThemeResource OnErrorContainerBrush}"
+                             Text="Start NorthPole.AppHost (or NorthPole.Api), then refresh."
+                             TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </mvux:FeedView.ErrorTemplate>
+        </mvux:FeedView>
+      </Grid>
+    </Border>
+
+    <Border Grid.Column="1"
+            Style="{StaticResource Card}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="4">
+          <TextBlock Style="{StaticResource CardTitle}"
+                     Text="Aspire" />
+          <TextBlock Style="{StaticResource CardCaption}"
+                     Text="The AppHost starts the API and this app, and tells the app where the API is. The app only names it: https+http://api." />
+          <TextBlock Style="{StaticResource PanelLabel}"
+                     Text="Address of 'api' in this run" />
+          <TextBlock x:Name="AddressText"
+                     Style="{StaticResource Code}"
+                     TextWrapping="Wrap" />
+          <Button x:Name="RefreshButton"
+                  HorizontalAlignment="Stretch"
+                  Command="{Binding Refresh, ElementName=OrdersFeed}"
+                  Content="Refresh the orders"
+                  Style="{StaticResource FilledButtonStyle}" />
+          <TextBlock Style="{StaticResource CardCaption}"
+                     Text="Each call moves the orders forward. Stop 'api' in the Aspire dashboard and refresh: the error state." />
+
+          <TextBlock Margin="0,16,0,0"
+                     Style="{StaticResource CardTitle}"
+                     Text="MVUX mocks" />
+          <TextBlock Style="{StaticResource CardCaption}"
+                     Text="The same page over a generated mock: the real view model and model, no service. Debug builds only; the same states are Hot Design previews (HotDesignPreviews/)." />
+          <RadioButtons x:Name="SourceRadios"
+                        SelectedIndex="0"
+                        SelectionChanged="OnSourceChanged">
+            <x:String>Live API</x:String>
+            <x:String>Mock: loaded</x:String>
+            <x:String>Mock: loading</x:String>
+            <x:String>Mock: empty</x:String>
+            <x:String>Mock: error</x:String>
+            <x:String>Mock: refreshing</x:String>
+          </RadioButtons>
+          <TextBlock Style="{StaticResource Code}"
+                     Text="vm.SetMock(new WorkshopModelMock&#x0a;{&#x0a;  Orders = ListFeedMock.Loading&lt;ToyOrder&gt;(),&#x0a;});"
+                     TextWrapping="Wrap" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</Page>

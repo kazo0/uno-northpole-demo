@@ -1,0 +1,51 @@
+<Project Sdk="Uno.Sdk.Private">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-android;net10.0-ios;net10.0-browserwasm;net10.0-desktop</TargetFrameworks>
+
+    <OutputType>Exe</OutputType>
+    <UnoSingleProject>true</UnoSingleProject>
+
+    <!-- Display name -->
+    <ApplicationTitle>North Pole</ApplicationTitle>
+    <!-- App Identifier -->
+    <ApplicationId>com.companyname.northpole</ApplicationId>
+    <!-- Versions -->
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <!-- Package Publisher -->
+    <ApplicationPublisher>NorthPole</ApplicationPublisher>
+    <!-- Package Description -->
+    <Description>NorthPole powered by Uno Platform.</Description>
+
+    <!-- The Uno 7.0 stables, the same ones uno.extensions builds against (its src/Directory.Packages.props) -->
+    <UnoToolkitVersion>11.0.1</UnoToolkitVersion>
+    <UnoThemesVersion>9.0.1</UnoThemesVersion>
+
+    <!-- No MVUX feature: it would pull the Uno.Extensions.Reactive packages, and MVUX comes from source below -->
+    <UnoFeatures>
+      SimpleTheme;
+      Toolkit;
+      Skia;
+    </UnoFeatures>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(UnoExtensionsSrc)Uno.Extensions.Core\Uno.Extensions.Core.csproj" />
+    <ProjectReference Include="$(UnoExtensionsSrc)Uno.Extensions.Reactive\Uno.Extensions.Reactive.csproj" />
+    <ProjectReference Include="$(UnoExtensionsSrc)Uno.Extensions.Reactive.UI\Uno.Extensions.Reactive.WinUI.csproj" />
+    <ProjectReference Include="$(UnoExtensionsSrc)Uno.Extensions.Core.Generators\Uno.Extensions.Core.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="$(UnoExtensionsSrc)Uno.Extensions.Reactive.Generator\Uno.Extensions.Reactive.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="$(UnoExtensionsSrc)Uno.Extensions.Validation\Uno.Extensions.Validation.csproj" />
+    <ProjectReference Include="$(UnoExtensionsSrc)Uno.Extensions.Validation.Fluent\Uno.Extensions.Validation.Fluent.csproj" />
+    <ProjectReference Include="$(UnoExtensionsSrc)Uno.Extensions.Aspire\Uno.Extensions.Aspire.csproj" />
+  </ItemGroup>
+
+  <!-- MVUX mocks: Debug only, as the Uno.Sdk does for apps with the MVUX feature. HotDesignPreviews/ is left out of Release by the SDK. -->
+  <ItemGroup Condition="'$(Configuration)' != 'Release'">
+    <ProjectReference Include="$(UnoExtensionsSrc)Uno.HotTesting.Reactive\Uno.HotTesting.Reactive.csproj" />
+    <ProjectReference Include="$(UnoExtensionsSrc)Uno.HotTesting.Reactive.Generator\Uno.HotTesting.Reactive.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <!-- Needed when referencing the extensions as source instead of packages -->
+  <Import Project="$(UnoExtensionsSrc)Uno.Extensions.Core.Generators\buildTransitive\Uno.Extensions.Core.props" />
+</Project>

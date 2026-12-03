@@ -1,0 +1,84 @@
+<Page x:Class="NorthPole.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      Background="{ThemeResource BackgroundBrush}">
+  <Grid utu:SafeArea.Insets="VisibleBounds">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <Grid Padding="24,16,24,8"
+          ColumnSpacing="16">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <StackPanel>
+        <TextBlock Style="{StaticResource HeadlineSmall}"
+                   Foreground="{ThemeResource OnBackgroundBrush}"
+                   Text="🎄 North Pole Workshop" />
+        <TextBlock Style="{StaticResource BodyMedium}"
+                   Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                   Text="Uno Platform 7.0 · Simple theme · Toolkit · MVUX · Aspire" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+        <!-- The QR code of the repository, for the audience to scan. The image is generated for RepoUrl (README). -->
+        <Button x:Name="RepoButton"
+                Margin="0,0,16,0"
+                Content="📱 Get the code"
+                Style="{StaticResource OutlinedButtonStyle}">
+          <Button.Flyout>
+            <Flyout Placement="Bottom">
+              <StackPanel Spacing="12">
+                <Image Width="420"
+                       Height="420"
+                       Source="ms-appx:///Assets/Images/repo_qr.png" />
+                <TextBlock HorizontalAlignment="Center"
+                           Style="{StaticResource TitleMedium}"
+                           Text="github.com/kazo0/uno-northpole-demo" />
+              </StackPanel>
+            </Flyout>
+          </Button.Flyout>
+        </Button>
+        <ToggleSwitch x:Name="SnowSwitch"
+                    IsOn="True"
+                    Toggled="OnSnowToggled" />
+        <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource OnBackgroundBrush}" Text="Let it snow" />
+      </StackPanel>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+        <ToggleSwitch x:Name="NightSwitch"
+                    IsOn="True"
+                    Toggled="OnNightToggled" />
+        <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource OnBackgroundBrush}" Text="Night" />
+      </StackPanel>
+    </Grid>
+
+    <utu:TabBar x:Name="Tabs"
+                Grid.Row="1"
+                SelectedIndex="0"
+                SelectionChanged="OnTabChanged"
+                Style="{StaticResource TopTabBarStyle}">
+      <utu:TabBar.Items>
+        <utu:TabBarItem Content="1 · Skeleton Lab" />
+        <utu:TabBarItem Content="2 · Nice List (FeedView)" />
+        <utu:TabBarItem Content="3 · Sleigh (cached page)" />
+        <utu:TabBarItem Content="4 · Gift Shelf (FlexPanel)" />
+        <utu:TabBarItem Content="5 · Letter (validation)" />
+        <utu:TabBarItem Content="6 · Workshop (Aspire, mocks)" />
+      </utu:TabBar.Items>
+    </utu:TabBar>
+
+    <!-- Pages are cached: leaving a tab unloads its FeedViews, coming back loads the same instances again -->
+    <Frame x:Name="ContentFrame"
+           Grid.Row="2" />
+
+    <!-- Above everything, and outside every SkeletonView: a Shape inside one would get a placeholder -->
+    <Canvas x:Name="Snow"
+            Grid.RowSpan="3"
+            IsHitTestVisible="False" />
+  </Grid>
+</Page>

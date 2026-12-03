@@ -1,0 +1,337 @@
+<Page x:Class="NorthPole.Views.LabPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:utu="using:Uno.Toolkit.UI">
+
+  <Page.Resources>
+    <DataTemplate x:Key="ElfRowTemplate">
+      <StackPanel Margin="0,6"
+                  Orientation="Horizontal"
+                  Spacing="12">
+        <Border Width="40"
+                Height="40"
+                utu:Skeleton.Shape="Circle"
+                Background="{ThemeResource SecondaryContainerBrush}"
+                CornerRadius="20">
+          <TextBlock HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Text="{Binding Emoji}" />
+        </Border>
+        <StackPanel VerticalAlignment="Center"
+                    Spacing="2">
+          <TextBlock Style="{StaticResource TitleSmall}"
+                     Text="{Binding Name}" />
+          <TextBlock Style="{StaticResource BodySmall}"
+                     Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                     Text="{Binding Job}" />
+        </StackPanel>
+      </StackPanel>
+    </DataTemplate>
+
+    <Style x:Key="Tag" TargetType="Border">
+      <Setter Property="Padding" Value="10,4" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Background" Value="{ThemeResource TertiaryContainerBrush}" />
+    </Style>
+  </Page.Resources>
+
+  <Grid Padding="24,16,24,24"
+        ColumnSpacing="20">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="340" />
+    </Grid.ColumnDefinitions>
+
+    <ScrollViewer x:Name="LabScroll">
+      <StackPanel Spacing="16">
+
+        <!-- A: wrap anything -->
+        <Border Style="{StaticResource Card}">
+          <StackPanel Spacing="12">
+            <TextBlock Style="{StaticResource CardTitle}"
+                       Text="A · Wrap any content" />
+            <TextBlock Style="{StaticResource CardCaption}"
+                       Text="No skeleton markup. Each placeholder is generated from the real layout: one per text, shape, image, button or input. Flip IsLoading on the right." />
+            <utu:SkeletonView x:Name="GiftSkeleton">
+              <Grid ColumnSpacing="16"
+                    RowSpacing="12">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Ellipse Width="56"
+                         Height="56"
+                         Fill="{ThemeResource PrimaryBrush}" />
+                <StackPanel Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                  <TextBlock Style="{StaticResource TitleLarge}"
+                             Text="Wooden train set" />
+                  <TextBlock Style="{StaticResource BodyMedium}"
+                             Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                             Text="For Mila, age 6 · Reykjavik" />
+                </StackPanel>
+                <ToggleSwitch Grid.Column="2"
+                              IsOn="True" />
+                <TextBlock Grid.Row="1"
+                           Grid.ColumnSpan="3"
+                           Style="{StaticResource BodyMedium}"
+                           Text="Hand-carved from northern birch by the toy machine crew, painted cranberry red, and checked twice against the Nice List before it goes on the sleigh."
+                           TextWrapping="Wrap" />
+                <StackPanel Grid.Row="2"
+                            Grid.ColumnSpan="3"
+                            Orientation="Horizontal"
+                            Spacing="12">
+                  <Button Content="Send to sleigh"
+                          Style="{StaticResource FilledButtonStyle}" />
+                  <Button Content="Add a note"
+                          Style="{StaticResource OutlinedButtonStyle}" />
+                  <ProgressBar Width="220"
+                               VerticalAlignment="Center"
+                               Value="72" />
+                </StackPanel>
+              </Grid>
+            </utu:SkeletonView>
+          </StackPanel>
+        </Border>
+
+        <!-- B: tuning -->
+        <Border Style="{StaticResource Card}">
+          <StackPanel Spacing="12">
+            <TextBlock Style="{StaticResource CardTitle}"
+                       Text="B · Tune it with attached properties" />
+            <TextBlock Style="{StaticResource CardCaption}"
+                       Text="Same content twice. On the right, Skeleton.Ignore keeps the static label visible, Skeleton.Shape=Circle collapses the avatar into one circle, and Skeleton.Shape=Rectangle collapses the tags into one block." />
+            <Grid ColumnSpacing="24">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+
+              <StackPanel Spacing="8">
+                <TextBlock Style="{StaticResource Code}"
+                           Text="as generated" />
+                <utu:SkeletonView x:Name="RawSkeleton">
+                  <StackPanel Spacing="10">
+                    <TextBlock Style="{StaticResource LabelLarge}"
+                               Text="ELF OF THE MONTH" />
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="12">
+                      <Border Width="56"
+                              Height="56"
+                              Background="{ThemeResource SecondaryContainerBrush}"
+                              CornerRadius="28">
+                        <TextBlock HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontSize="24"
+                                   Text="🧝" />
+                      </Border>
+                      <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource TitleMedium}"
+                                   Text="Bushy Evergreen" />
+                        <TextBlock Style="{StaticResource BodySmall}"
+                                   Text="Toy machine engineer" />
+                      </StackPanel>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="8">
+                      <Border Style="{StaticResource Tag}">
+                        <TextBlock Foreground="{ThemeResource OnTertiaryContainerBrush}"
+                                   Text="Trains" />
+                      </Border>
+                      <Border Style="{StaticResource Tag}">
+                        <TextBlock Foreground="{ThemeResource OnTertiaryContainerBrush}"
+                                   Text="Robots" />
+                      </Border>
+                      <Border Style="{StaticResource Tag}">
+                        <TextBlock Foreground="{ThemeResource OnTertiaryContainerBrush}"
+                                   Text="Night shift" />
+                      </Border>
+                    </StackPanel>
+                  </StackPanel>
+                </utu:SkeletonView>
+              </StackPanel>
+
+              <StackPanel Grid.Column="1"
+                          Spacing="8">
+                <TextBlock Style="{StaticResource Code}"
+                           Text="utu:Skeleton.Ignore / utu:Skeleton.Shape" />
+                <utu:SkeletonView x:Name="TunedSkeleton">
+                  <StackPanel Spacing="10">
+                    <TextBlock utu:Skeleton.Ignore="True"
+                               Style="{StaticResource LabelLarge}"
+                               Text="ELF OF THE MONTH" />
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="12">
+                      <Border Width="56"
+                              Height="56"
+                              utu:Skeleton.Shape="Circle"
+                              Background="{ThemeResource SecondaryContainerBrush}"
+                              CornerRadius="28">
+                        <TextBlock HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontSize="24"
+                                   Text="🧝" />
+                      </Border>
+                      <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource TitleMedium}"
+                                   Text="Bushy Evergreen" />
+                        <TextBlock Style="{StaticResource BodySmall}"
+                                   Text="Toy machine engineer" />
+                      </StackPanel>
+                    </StackPanel>
+                    <StackPanel HorizontalAlignment="Left"
+                                utu:Skeleton.Shape="Rectangle"
+                                Orientation="Horizontal"
+                                Spacing="8">
+                      <Border Style="{StaticResource Tag}">
+                        <TextBlock Foreground="{ThemeResource OnTertiaryContainerBrush}"
+                                   Text="Trains" />
+                      </Border>
+                      <Border Style="{StaticResource Tag}">
+                        <TextBlock Foreground="{ThemeResource OnTertiaryContainerBrush}"
+                                   Text="Robots" />
+                      </Border>
+                      <Border Style="{StaticResource Tag}">
+                        <TextBlock Foreground="{ThemeResource OnTertiaryContainerBrush}"
+                                   Text="Night shift" />
+                      </Border>
+                    </StackPanel>
+                  </StackPanel>
+                </utu:SkeletonView>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- C: lists, driven by an ILoadable -->
+        <Border Style="{StaticResource Card}">
+          <StackPanel Spacing="12">
+            <TextBlock Style="{StaticResource CardTitle}"
+                       Text="C · Lists, driven by an ILoadable command" />
+            <TextBlock Style="{StaticResource CardCaption}"
+                       Text="Source is an MVUX command (an ILoadable): no IsLoading flag to manage. First load: the empty list gets Skeleton.PlaceholderCount rows built from its own ItemTemplate. Load again: the skeleton mirrors the real rows. Right: the same list in a LoadingView whose LoadingContent is a SkeletonPresenter." />
+            <StackPanel Orientation="Horizontal"
+                        Spacing="12">
+              <Button x:Name="LoadElvesButton"
+                      Command="{Binding LoadElves}"
+                      Content="Call the elves (2.5 s)"
+                      Style="{StaticResource FilledButtonStyle}" />
+              <Button x:Name="ClearElvesButton"
+                      Command="{Binding ClearElves}"
+                      Content="Send them home"
+                      Style="{StaticResource OutlinedButtonStyle}" />
+            </StackPanel>
+            <Grid ColumnSpacing="24">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+
+              <StackPanel Spacing="8">
+                <TextBlock Style="{StaticResource Code}"
+                           Text="SkeletonView Source={Binding LoadElves}" />
+                <utu:SkeletonView x:Name="ElvesSkeleton"
+                                  Source="{Binding LoadElves}">
+                  <ListView x:Name="ElvesList"
+                            utu:Skeleton.PlaceholderCount="3"
+                            ItemTemplate="{StaticResource ElfRowTemplate}"
+                            ItemsSource="{Binding Elves}"
+                            SelectionMode="None" />
+                </utu:SkeletonView>
+              </StackPanel>
+
+              <StackPanel Grid.Column="1"
+                          Spacing="8">
+                <TextBlock Style="{StaticResource Code}"
+                           Text="LoadingView + SkeletonPresenter" />
+                <utu:LoadingView Source="{Binding LoadElves}">
+                  <ListView ItemTemplate="{StaticResource ElfRowTemplate}"
+                            ItemsSource="{Binding Elves}"
+                            SelectionMode="None" />
+                  <utu:LoadingView.LoadingContent>
+                    <utu:SkeletonPresenter x:Name="ElvesPresenter"
+                                           utu:Skeleton.PlaceholderCount="3">
+                      <utu:SkeletonPresenter.ContentTemplate>
+                        <DataTemplate>
+                          <ListView ItemTemplate="{StaticResource ElfRowTemplate}"
+                                    SelectionMode="None" />
+                        </DataTemplate>
+                      </utu:SkeletonPresenter.ContentTemplate>
+                    </utu:SkeletonPresenter>
+                  </utu:LoadingView.LoadingContent>
+                </utu:LoadingView>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Control panel -->
+    <Border Grid.Column="1"
+            Style="{StaticResource Card}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="4">
+        <TextBlock Style="{StaticResource CardTitle}"
+                   Text="Control panel" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <ToggleSwitch x:Name="LoadingSwitch"
+                      IsOn="True"
+                      Toggled="OnToggled" />
+          <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource OnSurfaceBrush}" Text="IsLoading (cards A and B)" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <ToggleSwitch x:Name="ShimmerSwitch"
+                      IsOn="True"
+                      Toggled="OnToggled" />
+          <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource OnSurfaceBrush}" Text="EnableShimmer" />
+        </StackPanel>
+        <TextBlock Style="{StaticResource PanelLabel}"
+                   Text="ShimmerDuration (seconds)" />
+        <Slider x:Name="DurationSlider"
+                Maximum="5"
+                Minimum="0.5"
+                StepFrequency="0.5"
+                ValueChanged="OnValueChanged"
+                Value="1.5" />
+        <TextBlock Style="{StaticResource PanelLabel}"
+                   Text="PlaceholderCornerRadius" />
+        <Slider x:Name="RadiusSlider"
+                Maximum="24"
+                Minimum="0"
+                ValueChanged="OnValueChanged"
+                Value="4" />
+        <TextBlock Style="{StaticResource PanelLabel}"
+                   Text="SkeletonBackground + ShimmerBrush" />
+        <ComboBox x:Name="PaletteCombo"
+                  HorizontalAlignment="Stretch"
+                  SelectedIndex="0"
+                  SelectionChanged="OnSelectionChanged">
+          <x:String>Default (theme resources)</x:String>
+          <x:String>Candy cane</x:String>
+          <x:String>Evergreen</x:String>
+          <x:String>Gold</x:String>
+        </ComboBox>
+        <TextBlock Style="{StaticResource PanelLabel}"
+                   Text="Skeleton.PlaceholderCount (card C, left list)" />
+        <Slider x:Name="RowsSlider"
+                Maximum="8"
+                Minimum="1"
+                ValueChanged="OnValueChanged"
+                Value="3" />
+        <TextBlock Style="{StaticResource PanelLabel}"
+                   Text="What you would write" />
+        <TextBlock x:Name="Snippet"
+                   Style="{StaticResource Code}" />
+      </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</Page>

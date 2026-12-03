@@ -1,0 +1,10 @@
+{
+  // Pinned to the Uno.Sdk.Private version of the uno.extensions checkout this app project-references
+  // (X:/src/uno.extensions, branch dev/sb/feedview-reload-subscription, PR #3329).
+  "msbuild-sdks": {
+    "Uno.Sdk.Private": "7.0.29"
+  },
+  "sdk": {
+    "allowPrerelease": false
+  }
+}

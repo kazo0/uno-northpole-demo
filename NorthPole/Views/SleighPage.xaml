@@ -1,0 +1,131 @@
+<Page x:Class="NorthPole.Views.SleighPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mvux="using:Uno.Extensions.Reactive.UI">
+
+  <Grid Padding="24,16,24,24"
+        ColumnSpacing="20">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="380" />
+    </Grid.ColumnDefinitions>
+
+    <Grid x:Name="Host">
+      <TextBlock x:Name="DetachedNote"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 Style="{StaticResource TitleMedium}"
+                 Foreground="{ThemeResource OnSurfaceVariantBrush}"
+                 Text="❄ The FeedViews are out of the visual tree (unloaded)."
+                 Visibility="Collapsed" />
+
+      <Grid x:Name="FeedPanel"
+            ColumnSpacing="20">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border VerticalAlignment="Top"
+                Style="{StaticResource Card}">
+          <StackPanel Spacing="12">
+            <TextBlock Style="{StaticResource CardTitle}"
+                       Text="A state: IState&lt;SleighStatus&gt;" />
+            <TextBlock Style="{StaticResource CardCaption}"
+                       Text="Changed by commands, including while this page is away." />
+            <mvux:FeedView x:Name="StatusFeed"
+                           Source="{Binding Status}"
+                           Style="{StaticResource SkeletonFeedViewStyle}">
+              <DataTemplate>
+                <StackPanel Spacing="4">
+                  <TextBlock Style="{StaticResource DisplayMedium}"
+                             Foreground="{ThemeResource TertiaryBrush}"
+                             Text="{Binding Data.Delivered}" />
+                  <TextBlock Style="{StaticResource TitleMedium}"
+                             Text="gifts delivered" />
+                  <TextBlock Style="{StaticResource BodyMedium}"
+                             Foreground="{ThemeResource OnSurfaceVariantBrush}">
+                    <Run Text="Last stop:" />
+                    <Run Text="{Binding Data.LastStop}" />
+                  </TextBlock>
+                </StackPanel>
+              </DataTemplate>
+            </mvux:FeedView>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1"
+                VerticalAlignment="Top"
+                Style="{StaticResource Card}">
+          <StackPanel Spacing="12">
+            <TextBlock Style="{StaticResource CardTitle}"
+                       Text="A feed: IFeed&lt;ManifestInfo&gt;" />
+            <TextBlock Style="{StaticResource CardCaption}"
+                       Text="Counts its loads (1.5 s each). Coming back must not load it again." />
+            <mvux:FeedView x:Name="ManifestFeed"
+                           Source="{Binding Manifest}"
+                           Style="{StaticResource SkeletonFeedViewStyle}">
+              <DataTemplate>
+                <StackPanel Spacing="4">
+                  <TextBlock Style="{StaticResource DisplayMedium}"
+                             Foreground="{ThemeResource SecondaryBrush}">
+                    <Run Text="#" /><Run Text="{Binding Data.Load}" />
+                  </TextBlock>
+                  <TextBlock Style="{StaticResource TitleMedium}"
+                             Text="manifest load" />
+                  <TextBlock Style="{StaticResource BodyMedium}"
+                             Foreground="{ThemeResource OnSurfaceVariantBrush}">
+                    <Run Text="Loaded at" />
+                    <Run Text="{Binding Data.At}" />
+                  </TextBlock>
+                </StackPanel>
+              </DataTemplate>
+            </mvux:FeedView>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <Border Grid.Column="1"
+            Style="{StaticResource Card}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="8">
+        <TextBlock Style="{StaticResource CardTitle}"
+                   Text="FeedView comes back to life" />
+        <TextBlock Style="{StaticResource CardCaption}"
+                   Text="This page is cached. Leaving the tab unloads its FeedViews; coming back loads the same ones. Before uno.extensions#3329 a reloaded FeedView never subscribed to its feed again: its Refresh did nothing, and values only kept arriving through a subscription that was never released." />
+        <Button HorizontalAlignment="Stretch"
+                Command="{Binding Deliver}"
+                Content="Deliver a gift now"
+                Style="{StaticResource FilledButtonStyle}" />
+        <Button HorizontalAlignment="Stretch"
+                Command="{Binding DeliverLater}"
+                Content="Deliver in 3 s (leave the tab now!)"
+                Style="{StaticResource FilledTonalButtonStyle}" />
+        <Button HorizontalAlignment="Stretch"
+                Command="{Binding Refresh, ElementName=ManifestFeed}"
+                Content="Refresh the manifest"
+                Style="{StaticResource OutlinedButtonStyle}" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <ToggleSwitch x:Name="AttachedSwitch"
+                      IsOn="True"
+                      Toggled="OnAttachedToggled" />
+          <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource OnSurfaceBrush}" Text="FeedViews in the visual tree" />
+        </StackPanel>
+        <TextBlock Style="{StaticResource PanelLabel}"
+                   Text="What to look for when you come back" />
+        <TextBlock Style="{StaticResource CardCaption}"
+                   Text="1. The gift delivered while you were away is already counted." />
+        <TextBlock Style="{StaticResource CardCaption}"
+                   Text="2. No skeleton flash: the same feed keeps showing its data." />
+        <TextBlock Style="{StaticResource CardCaption}"
+                   Text="3. The manifest still says the same load number: it was not loaded again." />
+        <TextBlock Style="{StaticResource CardCaption}"
+                   Text="4. Refresh the manifest: it loads #2. This is the step that fails without the fix." />
+        <TextBlock Style="{StaticResource CardCaption}"
+                   Text="The switch above does the same without leaving the page: turn it off, deliver, turn it on." />
+      </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</Page>

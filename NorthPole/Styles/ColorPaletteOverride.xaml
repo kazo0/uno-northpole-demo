@@ -1,0 +1,66 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <!-- Christmas palette: holly-berry red primary, pine green secondary, gold tertiary; cream by day, deep pine by night.
+       Errors are orange so they do not read as the red primary. -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="PrimaryColor">#C8102E</Color>
+      <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
+      <Color x:Key="PrimaryContainerColor">#FAD4D8</Color>
+      <Color x:Key="OnPrimaryContainerColor">#5C0612</Color>
+      <Color x:Key="SecondaryColor">#146B3A</Color>
+      <Color x:Key="OnSecondaryColor">#FFFFFF</Color>
+      <Color x:Key="SecondaryContainerColor">#CFEBD8</Color>
+      <Color x:Key="OnSecondaryContainerColor">#0A3A1E</Color>
+      <Color x:Key="TertiaryColor">#9A6B00</Color>
+      <Color x:Key="OnTertiaryColor">#FFFFFF</Color>
+      <Color x:Key="TertiaryContainerColor">#FBE3A6</Color>
+      <Color x:Key="OnTertiaryContainerColor">#3D2A00</Color>
+      <Color x:Key="ErrorColor">#B3470F</Color>
+      <Color x:Key="ErrorContainerColor">#FFDCC7</Color>
+      <Color x:Key="OnErrorColor">#FFFFFF</Color>
+      <Color x:Key="OnErrorContainerColor">#3D1600</Color>
+      <Color x:Key="BackgroundColor">#F7F2E8</Color>
+      <Color x:Key="OnBackgroundColor">#1E2A22</Color>
+      <Color x:Key="SurfaceColor">#FFFDF8</Color>
+      <Color x:Key="OnSurfaceColor">#1E2A22</Color>
+      <Color x:Key="SurfaceVariantColor">#EAE4D6</Color>
+      <Color x:Key="OnSurfaceVariantColor">#55604F</Color>
+      <Color x:Key="OutlineColor">#8A917F</Color>
+      <Color x:Key="OnSurfaceInverseColor">#F7F2E8</Color>
+      <Color x:Key="SurfaceInverseColor">#1E2A22</Color>
+      <Color x:Key="PrimaryInverseColor">#FF6B75</Color>
+      <Color x:Key="SurfaceTintColor">#C8102E</Color>
+      <Color x:Key="OutlineVariantColor">#D9D2C0</Color>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Default">
+      <Color x:Key="PrimaryColor">#D42426</Color>
+      <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
+      <Color x:Key="PrimaryContainerColor">#8C1218</Color>
+      <Color x:Key="OnPrimaryContainerColor">#FFE4E1</Color>
+      <Color x:Key="SecondaryColor">#4CB877</Color>
+      <Color x:Key="OnSecondaryColor">#05281A</Color>
+      <Color x:Key="SecondaryContainerColor">#1C6B3F</Color>
+      <Color x:Key="OnSecondaryContainerColor">#DDF5E4</Color>
+      <Color x:Key="TertiaryColor">#F8B229</Color>
+      <Color x:Key="OnTertiaryColor">#3A2800</Color>
+      <Color x:Key="TertiaryContainerColor">#6B4E06</Color>
+      <Color x:Key="OnTertiaryContainerColor">#FFE9B0</Color>
+      <Color x:Key="ErrorColor">#FF9F6B</Color>
+      <Color x:Key="ErrorContainerColor">#7A2E0B</Color>
+      <Color x:Key="OnErrorColor">#3D1600</Color>
+      <Color x:Key="OnErrorContainerColor">#FFE2D1</Color>
+      <Color x:Key="BackgroundColor">#0A1F16</Color>
+      <Color x:Key="OnBackgroundColor">#F5EFE0</Color>
+      <Color x:Key="SurfaceColor">#12301F</Color>
+      <Color x:Key="OnSurfaceColor">#F5EFE0</Color>
+      <Color x:Key="SurfaceVariantColor">#1B4029</Color>
+      <Color x:Key="OnSurfaceVariantColor">#BFD0BF</Color>
+      <Color x:Key="OutlineColor">#7E9A85</Color>
+      <Color x:Key="OnSurfaceInverseColor">#12301F</Color>
+      <Color x:Key="SurfaceInverseColor">#F5EFE0</Color>
+      <Color x:Key="PrimaryInverseColor">#C8102E</Color>
+      <Color x:Key="SurfaceTintColor">#D42426</Color>
+      <Color x:Key="OutlineVariantColor">#2C5438</Color>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>
